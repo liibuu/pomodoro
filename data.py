@@ -1,0 +1,21 @@
+working_slogan = [
+    'Silence the noise. Do the thing!',
+    'Every minute here is future you thanking you',
+    'You are closer than you were 5 minutes ago',
+    'Done is better than perfect. Keep moving',
+    'One brick at a time. Keep laying',
+    'Your bed misses you. It can wait',
+    'The meeting you hate is why this work matters',
+    'The struggle means you are at the edge. Good',
+    'The girl you hate are trying hard. How about you?',
+    'The girl you hate woke up earlier than you',
+    ' Your potential means nothing without the work',
+    'You told people about your goals. Now what?',
+    'You said this time would be different. Prove it',
+    'The best revenge is an impressive CV',
+    'They doubted you quietly. Succeed loudly',
+    'Every hour you waste is a gift to your competitor',
+    'Your success will make certain people very uncomfortable',
+    'Hard truth: you have more time than you admit',
+    'Laziness dressed up as burnout is still laziness'
+]
