@@ -13,8 +13,17 @@ WORK_MIN = 5
 SHORT_BREAK_MIN = 1
 LONG_BREAK_MIN = 5
 reps = 0
+timer = None
 
 # ---------------------------- TIMER RESET ------------------------------- # 
+def reset_timer():
+    global reps
+    if timer is not None:
+        window.after_cancel(timer)
+        timer_label.config(text="Start ugly, finish strong!", fg=GREEN)
+        tick_label.config(text="")
+        canvas.itemconfig(time_text, text="00:00")
+        reps = 0
 
 # ---------------------------- TIMER MECHANISM ------------------------------- #
 def start_timer():
@@ -35,12 +44,14 @@ def start_timer():
 
 # ---------------------------- COUNTDOWN MECHANISM ------------------------------- #
 def count_down(count):
+    global timer
+
     count_mins = math.floor(count / 60)
     count_secs = count % 60
     count_time = f"{count_mins:02d}:{count_secs:02d}"
     canvas.itemconfig(time_text, text=count_time)
     if count > 0:
-        window.after(1000, count_down, count-1)
+        timer = window.after(1000, count_down, count-1)
     else:
         no_ticks = math.floor(reps / 2)
         tick_label.config(text=no_ticks*"✔")
@@ -64,7 +75,7 @@ start_button.config(text="Start", font=(FONT_NAME, 14, "bold"), bg=PINK, fg=RED,
 start_button.grid(row=3, column=1)
 
 reset_button = Button(window)
-reset_button.config(text="Reset", font=(FONT_NAME, 14, "bold"), bg=PINK, fg=RED)
+reset_button.config(text="Reset", font=(FONT_NAME, 14, "bold"), bg=PINK, fg=RED, command=reset_timer)
 reset_button.grid(row=3, column=3)
 
 canvas = Canvas(width=202, height=224, bg=YELLOW, highlightthickness=False)
